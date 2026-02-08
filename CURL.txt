@@ -1,0 +1,32 @@
+There can be many ways to interact with your API, such as using curl, GUI tools, the Python requests library...
+I will be focussing on curl.exe and the Invoke-RestMethod.
+
+cURL (Client URL) is a command-line tool used to transfer data to and from a server using URLs.
+It is used to interact with web APIs by sending HTTP requests and receiving responses directly from the terminal.
+
+cURL.exe method:
+
+Test your API at the root endpoint:
+curl.exe -X GET "http://127.0.0.1:8000/"
+
+You should get a {"Hello":"world"} message.
+
+Next, try to create a new item with the curl.exe POST request:
+
+curl.exe -X POST "http://127.0.0.1:8000/items" `
+    -H "Content-Type: application/json" `
+    -d '{\"text\":\"apple\"}'
+
+This will append a new item to the items list. Try adding different items to the list.
+
+Next, retrieve all items using:
+curl.exe -X GET "http://127.0.0.1:8000/items"
+
+Your output should include all the items you added to the items array.
+
+Finally, test finding an item using a position in the array:
+
+curl.exe -X GET "http://127.0.0.1:8000/items/0"
+
+... and finding an item that is out of bounds of the array, which will return an error message.
+

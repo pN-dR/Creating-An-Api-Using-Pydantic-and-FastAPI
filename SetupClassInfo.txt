@@ -1,0 +1,13 @@
+class Item(BaseModel):
+    text:str = None
+    is_done: bool= False
+
+items = []
+
+############################################
+
+Here, we define a custom class Item and creating 2 fields.
+- text is set to type string, defaults to None if the user doesnt provide a value.
+- is_done is a boolean that defaults of False.
+items is an empty Python list that will store instances of the Item class.
+We will use this custom class for our other endpoints to validate and structure the data.

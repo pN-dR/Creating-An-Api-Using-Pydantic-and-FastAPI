@@ -1,0 +1,13 @@
+@app.get("/items/{item_id}", response_model = Item)
+def get_item(item_id:int) -> Item:
+    if item_id<0 or item_id >= len(items):
+        raise HTTPException(status_code = 404, detail = f"Item {item_id} not found.")
+    else:
+        return items[item_id]
+
+############################################
+
+This code defines a /items/{item_id} endpoint that handles HTTP GET requests and returns a single Item object.
+The function checks whether the requested item_id is within the valid range of the items list.
+If the item_id is invalid, it raises an HTTPException with a 404 Not Found status and a message indicating that the item was not found.
+Otherwise, it returns the corresponding item from the items list.

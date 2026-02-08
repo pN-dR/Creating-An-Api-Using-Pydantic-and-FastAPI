@@ -1,0 +1,32 @@
+1. Clone the repo.
+
+2. In your shell or using the requirements.txt file, install the required packages.
+2a. pip install -r requirements.txt
+
+2b. OR:
+pip install fastapi
+pip install uvicorn
+You will need Python to be installed on your computer.
+When running your code, an IP address should appear in the terminal. Copy this IP address and paste into your browser.
+Every time you save changes to your code, the terminal running uvicorn main:app --reload will automatically detect changes and restart the server (quickly).
+Make sure that a second terminal is open while keeping the first terminal running.
+Your secondary terminal will be used for curl requests. See below.
+
+3. You will need to create an instance of FastAPI and create a path, then create decorators to handle different HTTP requests for your endpoints.
+The code shows "Hello world" when run (first decorator), creates an array of items that you can populate (next decorator), and includes another decorator to find these items.
+First, import FastAPI and uvicorn. Check the Imports.txt file.
+Next, create your API app and custom class. Also, create an items array to store items that the user might input.
+Since this is a very simple example, feel free to expand on these ideas.
+Look at the SetupClassInfo.txt file.
+
+4. Add a root endpoint. When this program runs, a small message will be sent to the IP address.
+@app.get("/")
+def root():
+    return {"Hello": "world"}
+
+5. Create another decorator. See PostItems.txt.
+6. You will create two more decorators. These will be two GET requests and will return a portion or the full list and find an element in your list (or return an error).
+See ReturnPortion.txt and FindElement.txt.
+7. You have finished building some basics of an API.
+You can now use curl requests to test out your API.
+Another method to perform requests is the Invoke-RestMethod, however you can explore other ways.

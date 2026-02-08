@@ -1,0 +1,27 @@
+Invoke-RestMethod:
+
+URI stands for Uniform Resource Identifier.
+Invoke-RestMethod is a PowerShell cmdlet (command-let) used to send HTTP requests to web APIs and retrieve responses.
+It automatically parses JSON responses into PowerShell objects, making it easy to work with API data without manual parsing.
+This method is simple to use because it is structured in a neat format when providing headers, such as:
+1. -Uri to specify the endpoint.
+2. -Method to specify the HTTP method.
+3. -Body to send data with requests.
+4. -ContentType to specify the type of data being sent.
+
+
+Output the message found at the root endpoint:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/" -Method GET
+
+Create some items:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/items" -Method POST -ContentType "application/json" -Body '{"text":"apple"}'
+Use the same structure to add different items.
+
+List all the items you have added:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/items" -Method GET
+
+Find an element by inputting its position:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/items/0" -Method GET
+
+Finally, expect an error message when inputting an out-of-bounds position:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/items/42" -Method GET

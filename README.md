@@ -6,3 +6,6 @@
 ## How to run
 pip install -r requirements.txt
 uvicorn main:app --reload
+
+## See Steps.txt
+Using FastAPI and Pydantic is......

@@ -1,0 +1,15 @@
+@app.post("/items")
+def create_item(item:Item):
+    items.append(item)
+    return item
+
+############################################
+
+The @app.post("/items") decorator tells FastAPI that this function should handle HTTP POST requests sent to the /items endpoint.
+
+The function create_item receives a parameter called item of type Item. FastAPI automatically reads the JSON data from the request body, validates it using the Item model, and converts it into a Python object.
+
+The item is then appended to the in-memory list items, and the newly created is returned as the response.
+
+This endpoint can be called by sending an HTTP POST request to
+http://127.0.0.1:8000/items with a JSON body that matches the Item schema.

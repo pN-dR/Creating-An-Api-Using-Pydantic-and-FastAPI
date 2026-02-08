@@ -1,0 +1,24 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+############################################
+
+- FastAPI creates the API app. It handles routing, manages HTTP requests, and generates automatic docs.
+- HTTPException allows returning proper HTTP error messages when the client sends invalid requests.
+- BaseModel is a Pydantic class used to define data models. Our class Item inherits from BaseModel, giving it automatic data validation and serialization.
+- Pydantic checks, parses, and cleans the data you input.
+
+Workflow:
+1. FastAPI receives an HTTP request.
+2. BaseModel validates and parses the data using Pydantic.
+3. Your endpoint function runs with clean, typed data.
+4. FastAPI sends the response back to the client.
+
+Pros:
+- FastAPI allows rapid API development with automatic docs.
+- Pydantic handles type parsing and validation automatically (e.g., "true" → True).
+- HTTPException provides clear, specific error messages.
+
+Cons:
+- Pydantic adds some overhead (CPU and memory), though usually minor.
+- It introduces an external dependency.

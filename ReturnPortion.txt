@@ -1,0 +1,11 @@
+@app.get("/items", response_model = list[Item])
+def list_items(limit : int =10):
+    return items[0:limit]
+
+############################################
+
+These lines of code define the /items endpoint, which is configured to return a list of Item objects.
+The response_model parameter ensures that the returned data is validated and serialized as a list of Item objects.
+*response_model is a special keyword parameter and should not be changed.
+The endpoint takes a limit value as a query parameter in the request URL and returns the first limit elements from the list.
+If the limit parameter is not specified, it defaults to 10, and the first 10 elements are returned.
